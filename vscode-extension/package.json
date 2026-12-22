@@ -1,0 +1,119 @@
+{
+  "name": "hookguard-webhook-monitor",
+  "displayName": "HookGuard Webhook Monitor",
+  "main": "./out/extension.js",
+  "description": "Monitor WooCommerce webhook health and dead-letter queue from VS Code. View failed webhooks, retry payloads, and get alerts when webhooks go silent.",
+  "version": "1.0.0",
+  "publisher": "axiom",
+  "engines": {
+    "vscode": "^1.150.0"
+  },
+  "categories": [
+    "Other"
+  ],
+  "keywords": [
+    "woocommerce",
+    "webhook",
+    "dead-letter-queue",
+    "retry",
+    "ecommerce"
+  ],
+  "icon": "icon.png",
+  "galleryBanner": {
+    "color": "#6366f1",
+    "theme": "dark"
+  },
+  "activationEvents": [
+    "onCommand:hookguard.checkWebhooks",
+    "onCommand:hookguard.replayWebhook",
+    "onView:hookguardWebhookPanel"
+  ],
+  "contributes": {
+    "commands": [
+      {
+        "command": "hookguard.checkWebhooks",
+        "title": "HookGuard: Check Webhook Health",
+        "category": "HookGuard",
+        "icon": "$(refresh)"
+      },
+      {
+        "command": "hookguard.replayWebhook",
+        "title": "HookGuard: Replay Failed Webhook",
+        "category": "HookGuard",
+        "icon": "$(sync)"
+      }
+    ],
+    "viewsContainers": {
+      "activitybar": [
+        {
+          "id": "hookguard",
+          "title": "HookGuard",
+          "icon": "$(hook)"
+        }
+      ]
+    },
+    "views": {
+      "hookguard": [
+        {
+          "id": "hookguardWebhookPanel",
+          "name": "Webhook Monitor",
+          "icon": "$(issue)"
+        }
+      ]
+    },
+    "menus": {
+      "view/title": [
+        {
+          "command": "hookguard.checkWebhooks",
+          "when": "view == hookguardWebhookPanel",
+          "group": "navigation"
+        },
+        {
+          "command": "hookguard.replayWebhook",
+          "when": "view == hookguardWebhookPanel",
+          "group": "navigation"
+        }
+      ]
+    },
+    "configuration": {
+      "type": "object",
+      "title": "HookGuard Configuration",
+      "properties": {
+        "hookguard.apiEndpoint": {
+          "type": "string",
+          "title": "API Endpoint",
+          "description": "URL of your HookGuard API for webhook data",
+          "default": ""
+        },
+        "hookguard.apiKey": {
+          "type": "string",
+          "title": "API Key",
+          "description": "API key for authentication",
+          "default": ""
+        },
+        "hookguard.pollInterval": {
+          "type": "number",
+          "title": "Poll Interval (seconds)",
+          "description": "How often to check webhook health",
+          "default": 300,
+          "minimum": 60
+        }
+      }
+    }
+  },
+  "scripts": {
+    "vscode:prepublish": "npm run compile",
+    "compile": "tsc -p ./",
+    "watch": "tsc -watch -p ./",
+    "package": "vsce package",
+    "publish": "vsce publish"
+  },
+  "devDependencies": {
+    "@types/node": "^26.6.12",
+    "@types/vscode": "^1.150.0",
+    "@typescript-eslint/eslint-plugin": "^6.0.0",
+    "@typescript-eslint/parser": "^6.0.0",
+    "eslint": "^8.0.0",
+    "typescript": "^7.1.2"
+  }
+}
