@@ -1,0 +1,36 @@
+{
+  "name": "hookguard-dlq-cli",
+  "version": "1.0.0",
+  "description": "CLI tool for testing, debugging, and managing webhook dead-letter queues. Simulate failures, retry payloads, and verify webhook endpoint health.",
+  "main": "index.js",
+  "bin": {
+    "hookguard-dlq": "bin/hookguard-dlq"
+  },
+  "files": [
+    "index.js",
+    "bin/",
+    "lib/"
+  ],
+  "scripts": {
+    "test": "node --test"
+  },
+  "keywords": [
+    "webhook",
+    "dead-letter-queue",
+    "dlq",
+    "testing",
+    "debugging",
+    "woocommerce",
+    "api"
+  ],
+  "author": "Mark / Axiom",
+  "license": "MIT",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/rishn1920/hookguard-dlq-cli.git"
+  },
+  "bugs": {
+    "url": "https://github.com/rishn1920/hookguard-dlq-cli/issues"
+  },
+  "homepage": "https://github.com/rishn1920/hookguard-dlq-cli#readme"
+}
