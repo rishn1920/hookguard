@@ -1,6 +1,6 @@
 {
   "name": "hookguard-dlq-cli",
-  "version": "1.0.0",
+  "version": "1.0.1",
   "description": "CLI tool for testing, debugging, and managing webhook dead-letter queues. Simulate failures, retry payloads, and verify webhook endpoint health.",
   "main": "index.js",
   "bin": {
@@ -8,11 +8,13 @@
   },
   "files": [
     "index.js",
-    "bin/",
-    "lib/"
+    "bin/"
   ],
   "scripts": {
-    "test": "node --test"
+    "test": "node --test test/cli.test.js"
+  },
+  "engines": {
+    "node": ">=18"
   },
   "keywords": [
     "webhook",
@@ -27,10 +29,13 @@
   "license": "MIT",
   "repository": {
     "type": "git",
-    "url": "git+https://github.com/rishn1920/hookguard-dlq-cli.git"
+    "url": "git+https://github.com/rishn1920/hookguard.git"
   },
   "bugs": {
-    "url": "https://github.com/rishn1920/hookguard-dlq-cli/issues"
+    "url": "https://github.com/rishn1920/hookguard/issues"
   },
-  "homepage": "https://github.com/rishn1920/hookguard-dlq-cli#readme"
+  "homepage": "https://github.com/rishn1920/hookguard#readme",
+  "dependencies": {
+    "commander": "^12.1.0"
+  }
 }

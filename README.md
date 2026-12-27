@@ -2,10 +2,21 @@
 
 CLI tool for testing, debugging, and managing webhook dead-letter queues. Simulate failures, retry payloads, and verify webhook endpoint health.
 
+## Requirements
+
+- Node.js 18 or newer (uses the built-in `fetch` API)
+
 ## Installation
 
 ```bash
 npm install -g hookguard-dlq-cli
+```
+
+Or install it as a project dependency and run it through `npx`:
+
+```bash
+npm install hookguard-dlq-cli
+npx hookguard-dlq --help
 ```
 
 ## Usage
@@ -45,6 +56,15 @@ hookguard-dlq replay wh_001
 | `test` | `-r, --fail-rate` | Failure rate (0-1) | `0.2` |
 | `test` | `-n, --count` | Number of test requests | `10` |
 | `list` | `--status` | Filter by status | `failed` |
+| any | `-h, --help` | Show help | - |
+| any | `--version` | Show package version | - |
+
+## Exit codes
+
+| Code | Meaning |
+|------|---------|
+| `0` | Command succeeded |
+| `1` | Command failed (invalid input, HTTP error, or API error) |
 
 ## Environment Variables
 
@@ -52,6 +72,15 @@ hookguard-dlq replay wh_001
 |----------|-------------|
 | `HOOKGUARD_API_KEY` | API key for HookGuard API (required for list/replay) |
 | `HOOKGUARD_API_URL` | API base URL | `https://api.hookguard.app` |
+
+## Development
+
+```bash
+npm install
+npm test
+```
+
+The test suite starts local HTTP servers and exercises every command end to end.
 
 ## License
 

@@ -12,12 +12,13 @@
  */
 
 const { Command } = require('commander');
+const { version } = require('./package.json');
 const program = new Command();
 
 program
   .name('hookguard-dlq')
   .description('CLI tool for testing and managing webhook dead-letter queues')
-  .version('1.0.0');
+  .version(version);
 
 program
   .command('send <url>')
@@ -40,6 +41,10 @@ program
       console.log(`✓ Sent to ${url}`);
       console.log(`  Status: ${res.status}`);
       console.log(`  Body: ${await res.text()}`);
+      if (!res.ok) {
+        console.error(`✗ HTTP ${res.status} from ${url}`);
+        process.exitCode = 1;
+      }
     } catch (e) {
       console.error(`✗ Failed: ${e.message}`);
       process.exit(1);
@@ -98,7 +103,15 @@ program
       const res = await fetch(`${process.env.HOOKGUARD_API_URL || 'https://api.hookguard.app'}/webhooks?status=${options.status}`, {
         headers: { 'Authorization': `Bearer ${apiKey}` }
       });
+      if (!res.ok) {
+        console.error(`✗ API error: HTTP ${res.status}`);
+        process.exit(1);
+      }
       const data = await res.json();
+      if (!Array.isArray(data.webhooks)) {
+        console.error('✗ Unexpected API response: missing webhooks list');
+        process.exit(1);
+      }
       console.log(`Webhooks with status '${options.status}':`);
       data.webhooks.forEach(w => {
         console.log(`  ${w.id} | ${w.url} | HTTP ${w.http_status} | ${w.attempts} attempts`);
